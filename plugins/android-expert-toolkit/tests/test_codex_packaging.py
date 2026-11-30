@@ -111,3 +111,7 @@ def test_codex_agents_are_valid_toml_with_required_fields():
         assert data["description"]
         assert "## Scope Boundaries" in data["developer_instructions"]
         assert "Codex runtime adapter" in data["developer_instructions"]
+
+
+def test_codex_manifest_declares_mcp_servers():
+    assert read_json(PROJECT_ROOT / ".codex-plugin/plugin.json")["mcpServers"] == "./.mcp.json"

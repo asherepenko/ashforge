@@ -24,7 +24,7 @@ def codex() -> dict:
 
 def test_manifest_names_and_versions_match():
     assert claude()["name"] == codex()["name"] == "ios-expert-toolkit"
-    assert claude()["version"] == codex()["version"] == "1.1.5"
+    assert claude()["version"] == codex()["version"] == "1.1.6"
 
 
 def test_claude_manifest_lists_skill_groups():
@@ -63,3 +63,7 @@ def test_readme_states_xcode_requirements():
 def test_manifest_version_has_changelog_entry():
     headings = re.findall(r"^## \[(\d+\.\d+\.\d+)\]", read("CHANGELOG.md"), re.MULTILINE)
     assert headings and headings[0] == claude()["version"]
+
+
+def test_codex_manifest_declares_mcp_servers():
+    assert codex()["mcpServers"] == "./.mcp.json"

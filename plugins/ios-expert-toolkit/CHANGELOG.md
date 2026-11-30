@@ -4,6 +4,12 @@ All notable changes to the iOS Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for removed or renamed skills and agents, minor for new ones, patch for docs and reference fixes.
 
+## [1.1.6] - 2026-11-30
+
+### Fixed
+
+- Codex manifest declares `mcpServers: ./.mcp.json`, so Codex loads the plugin's MCP server from the manifest instead of relying on root-file discovery.
+
 ## [1.1.5] - 2026-11-21
 
 ### Fixed
