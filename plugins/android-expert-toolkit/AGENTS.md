@@ -16,6 +16,7 @@ android-expert-toolkit/
 │   ├── android-error-handling/  # own skill
 │   ├── android-conventions/     # own skill: pattern detection + cache
 │   ├── android-material-design/ # own skill: Material 3 for Compose + Views, docs fetcher
+│   ├── android-sources/         # own skill: library source from Gradle cache, jadx decompile
 │   └── android/                 # vendored official skills, listed in android-skills.lock — do not edit
 │       └── <official skill>/    # one directory per upstream skill
 ├── references/                  # topic references, each ≤ ~300 lines

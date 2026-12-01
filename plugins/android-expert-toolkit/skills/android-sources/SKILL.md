@@ -1,16 +1,16 @@
 ---
 name: android-sources
-description: "Use when verifying how an Android library works by reading its source code. Triggers on 'library internals', 'dependency behavior', 'framework implementation'. Also use when documentation needs ground-truth verification against the code."
+description: "Use when checking how an Android library really behaves by reading its source from the Gradle cache, or decompiling a JAR or AAR. Trigger on 'library internals', 'how does this dependency work', 'read the source of', 'decompile this AAR'. Not for documented API usage or deprecations (use a docs lookup) or Material component choice (use /android-material-design)."
 argument-hint: "<library> [<class-or-query>]"
-allowed-tools: Bash(bash *), Bash(fd *), Read, Grep, Glob
-context: fork
 ---
 
-# Android Sources — Library Source Explorer
+# Android Sources
 
 Read actual library source code from Gradle cache as ground truth for how
 dependencies work. Complements a docs lookup (documented intent) with what the
 code actually does.
+
+> **Platform notes:** Read-only — uses shell and Read. No subagent dispatch. Works the same on every runtime (Claude Code, Codex, and others); substitute the runtime's shell tool where this says Bash.
 
 ## Prerequisites
 
@@ -112,18 +112,18 @@ Once sources are extracted, use standard tools:
 
 **Read a specific class:**
 ```
-Glob: ~/.cache/android-sources/<lib>/sources/**/<ClassName>.java
+Glob: ~/.cache/android-sources/<group>/<artifact>/<version>/sources/**/<ClassName>.java
 → Read the matching file
 ```
 
 **Search for patterns:**
 ```
-Grep: pattern across ~/.cache/android-sources/<lib>/sources/
+Grep: pattern across ~/.cache/android-sources/<group>/<artifact>/<version>/sources/
 ```
 
 **Browse package structure:**
 ```
-Glob: ~/.cache/android-sources/<lib>/sources/**/*.{java,kt}
+Glob: ~/.cache/android-sources/<group>/<artifact>/<version>/sources/**/*.{java,kt}
 ```
 
 Present findings with file paths and relevant code. When the user asks "how
