@@ -8,8 +8,6 @@ argument-hint: "[state | di | testing | architecture | security | performance | 
 
 Run pattern detection from [pattern-detection](../../references/pattern-detection.md) against the current codebase. Reports consistency percentages and applies the 80/20 decision matrix. Counting is done by `scripts/detect-patterns.py`.
 
-> **Platform notes:** Read-only apart from the cache file — uses shell and Read. No subagent dispatch, no interactive prompts. Works the same on every runtime (Claude Code, Codex, and others); substitute the runtime's shell tool where this says Bash.
-
 ## Pre-flight Context
 
 Run `python3 scripts/preflight.py` from this skill's folder (the folder holding this SKILL.md), with the project root as the working directory. All probes emit labeled `== section ==` headers:

@@ -2,6 +2,7 @@
 name: android-sources
 description: "Use when checking how an Android library really behaves by reading its source from the Gradle cache, or decompiling a JAR or AAR. Trigger on 'library internals', 'how does this dependency work', 'read the source of', 'decompile this AAR'. Not for documented API usage or deprecations (use a docs lookup) or Material component choice (use /android-material-design)."
 argument-hint: "<library> [<class-or-query>]"
+allowed-tools: Bash(python3 *), Bash(fd *), Bash(find *), Read, Grep, Glob
 ---
 
 # Android Sources
@@ -9,8 +10,6 @@ argument-hint: "<library> [<class-or-query>]"
 Read actual library source code from Gradle cache as ground truth for how
 dependencies work. Complements a docs lookup (documented intent) with what the
 code actually does.
-
-> **Platform notes:** Read-only — uses shell and Read. No subagent dispatch. Works the same on every runtime (Claude Code, Codex, and others); substitute the runtime's shell tool where this says Bash.
 
 ## Prerequisites
 

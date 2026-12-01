@@ -2,13 +2,12 @@
 name: android-material-design
 description: "Use when implementing or reviewing Android UI against Material Design 3, in Compose (material3) or Views/XML: which component fits, variants, theming, color, type, spacing, touch targets, M3 Expressive. Trigger on 'Material 3', 'which Material component', 'MaterialButton attributes', 'theme overlay'. Not for Compose code structure or state (use /android-expert)."
 argument-hint: "[component or topic] [question]"
+allowed-tools: Bash(python3 *), Bash(android docs *), WebFetch, Read, Grep, Glob
 ---
 
 # Android Material Design
 
 Answers Material Design 3 questions for Android from official docs fetched at answer time, for Jetpack Compose and for Views (XML). **The fetched doc is the source, not memory:** every component choice, attribute, size and default in the answer comes from a fetched page or is marked as checked elsewhere.
-
-> **Platform notes:** Read-only — uses shell and Read. No subagent dispatch. Works the same on every runtime (Claude Code, Codex, and others); substitute the runtime's shell tool where this says Bash.
 
 The first argument is the component or topic; the rest is an optional question.
 
