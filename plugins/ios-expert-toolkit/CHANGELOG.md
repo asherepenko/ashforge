@@ -4,6 +4,12 @@ All notable changes to the iOS Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for removed or renamed skills and agents, minor for new ones, patch for docs and reference fixes.
 
+## [1.1.7] - 2026-12-01
+
+### Changed
+
+- `/ios-conventions`, `/ios-testing`, `/ios-error-handling`, `/ios-expert`, `/tca` and `/swiftui-pro` declare `allowed-tools` in frontmatter, after `argument-hint` where one exists.
+
 ## [1.1.6] - 2026-11-30
 
 ### Fixed

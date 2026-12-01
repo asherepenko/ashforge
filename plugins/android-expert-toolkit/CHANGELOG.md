@@ -4,6 +4,16 @@ All notable changes to the Android Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html), scoped as described in `CLAUDE.md`: major for breaking skill or agent contract changes, minor for new skills, agents, or pipeline types, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [4.8.1] - 2026-12-01
+
+### Changed
+
+- `/android-conventions`, `/android-material-design`, `/android-sources`, `/android-testing`, `/android-error-handling` and `/android-expert` declare `allowed-tools` in frontmatter, after `argument-hint`.
+
+### Removed
+
+- "Platform notes" lines from `/android-conventions`, `/android-material-design` and `/android-sources`: they restated the runtime mapping and drifted.
+
 ## [4.8.0] - 2026-12-01
 
 ### Added
