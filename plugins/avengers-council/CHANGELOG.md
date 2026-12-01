@@ -4,6 +4,12 @@ All notable changes to the Avengers Council plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for breaking skill or agent contract changes, minor for new skills, agents, or review modes, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [6.0.3] - 2026-12-01
+
+### Changed
+
+- `/council-advise`, `/council-code-review` and `/council-plan-review` descriptions trimmed to the text that routes the skill.
+
 ## [6.0.2] - 2026-11-27
 
 ### Fixed
