@@ -1,6 +1,7 @@
 ---
 name: swiftui-pro
 description: "Use when reviewing SwiftUI code for modern API use, navigation, design, accessibility, resizing, performance and hygiene, or when writing a new SwiftUI screen. Trigger on 'review my SwiftUI', 'SwiftUI best practices', 'review this view', 'build a SwiftUI screen'. Not for observation, environment, ForEach identity, deprecated-API lookups or localization alone (use /swiftui-specialist)."
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 ---
 
 <!-- Adapted from twostraws SwiftUI-Agent-Skill swiftui-pro (MIT, https://github.com/twostraws/SwiftUI-Agent-Skill); deprecated-API, data-flow and localization checks delegate to Apple's swiftui-specialist, views.md trimmed to rules Apple does not cover. See FORK.md. -->
