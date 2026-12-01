@@ -2,6 +2,7 @@
 name: tca
 description: "Use when writing, reviewing, testing or migrating a feature built with The Composable Architecture (TCA) — reducers, effects, dependencies, TestStore, navigation, shared state. Trigger on 'TCA', '@Reducer', 'TestStore', 'WithViewStore', '@Shared'. Not for plain SwiftUI or MVVM code (use /swiftui-pro) or for choosing the architecture (use /ios-conventions)."
 argument-hint: "[feature, reducer, or file]"
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # TCA (ComposableArchitecture 1.26)

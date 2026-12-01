@@ -2,6 +2,7 @@
 name: ios-testing
 description: "Use when writing or reviewing iOS/Swift unit tests — view models, reducers, validators, mappers, repositories with fakes, SwiftData stores, async and @MainActor code. Trigger on 'write tests for', 'unit test this view model', 'fake client', 'what edge cases am I missing', 'review these tests'. Not for TCA TestStore mechanics (use /tca) or Swift Testing API detail (use /swift-testing-expert)."
 argument-hint: "[type or file under test]"
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # iOS Testing

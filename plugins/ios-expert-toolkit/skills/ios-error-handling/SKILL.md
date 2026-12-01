@@ -2,6 +2,7 @@
 name: ios-error-handling
 description: "Use when defining or reviewing how an iOS/Swift app handles failures — domain error enums, typed throws, CancellationError in async code, Result at boundaries, TCA effect failures, user-facing error strings. Trigger on 'error handling', 'typed throws', 'try? hides errors', 'catch {}', 'show an error message'. Not for crash diagnosis or testing errors (use /ios-testing)."
 argument-hint: "[file, layer, or error type]"
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # iOS Error Handling

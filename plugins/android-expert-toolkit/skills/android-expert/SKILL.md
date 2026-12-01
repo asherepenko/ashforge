@@ -2,6 +2,7 @@
 name: android-expert
 description: "Use when building, structuring or reviewing Android app code — Compose, ViewModel/StateFlow, Hilt/Koin, Room, coroutines, Navigation, WorkManager, Gradle/AGP 9, R8, security, testing. Trigger on 'how should I build X on Android', 'review this Android code', 'which pattern for Y', 'Android architecture'. Not for backend Kotlin or non-Android Gradle builds."
 argument-hint: "[question or topic] — e.g. 'Room offline-first', 'ViewModel error state', 'AGP 9 convention plugin'"
+allowed-tools: Read, Grep, Glob, Bash(android docs *), Skill, Agent
 ---
 
 # Android Expert

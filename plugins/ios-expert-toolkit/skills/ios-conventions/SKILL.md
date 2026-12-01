@@ -2,6 +2,7 @@
 name: ios-conventions
 description: "Use when checking pattern consistency in an iOS codebase or choosing the architecture for new iOS code — TCA vs MVVM vs UIKit, dependency injection, testing framework, persistence, concurrency, navigation. Trigger on 'check patterns', 'which architecture does this app use', 'should this feature use TCA', 'iOS conventions', 'iet check'."
 argument-hint: "[architecture | di | testing | persistence | concurrency | navigation | version | all] [--fresh]"
+allowed-tools: Bash(python3 *), Read, Grep, Glob
 ---
 
 # iOS Pattern Check
