@@ -4,6 +4,12 @@ All notable changes to the Android Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html), scoped as described in `CLAUDE.md`: major for breaking skill or agent contract changes, minor for new skills, agents, or pipeline types, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [4.8.0] - 2026-12-01
+
+### Added
+
+- `/android-sources`: reads Android library source from the Gradle cache, or decompiles a binary JAR or AAR, as ground truth for how a dependency behaves. `scripts/find-artifact.py` and `scripts/decompile.py` do the lookups. Moved here from a personal harness.
+
 ## [4.7.1] - 2026-11-30
 
 ### Fixed

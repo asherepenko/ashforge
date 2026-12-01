@@ -42,6 +42,7 @@ Each row owns its trigger phrases; no phrase appears in two rows. References are
 | recomposition, stability, Compose jank | `/jetpack-compose-performance` skill |
 | XML layout to Compose | `/migrate-xml-views-to-jetpack-compose` skill |
 | Material 3 guidelines, which Material component, M3 Expressive, Material Components for Views (XML), MaterialButton attributes, theme overlays | `/android-material-design` skill |
+| how a library really behaves, library internals, read a dependency's source, decompile a JAR or AAR | `/android-sources` skill |
 | port an iOS/Swift app or feature to Android | `/ios-to-android` skill |
 | Navigation 2, NavHost, deep links, App Links | [navigation](../../references/navigation.md) |
 | Navigation 3, NavDisplay, Nav 2 to 3 migration, scenes | `/navigation-3` skill |

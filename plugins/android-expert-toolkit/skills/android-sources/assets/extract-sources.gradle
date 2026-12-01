@@ -1,0 +1,26 @@
+// Extract dependency source JARs into build/extractedSources/<artifact-name>/
+// Usage: ./gradlew extractSources
+// Then search: build/extractedSources/<library>/**/*.{java,kt}
+tasks.register("extractSources") {
+    def sourcesDir = layout.buildDirectory.dir("extractedSources")
+    doLast {
+        configurations.debugCompileClasspath
+            .allDependencies
+            .findAll { !(it instanceof ProjectDependency) }
+            .findAll { it.group != null && it.version != null }
+            .each { dependency ->
+                def notation = "${dependency.group}:${dependency.name}:${dependency.version}:sources"
+                try {
+                    def sourcesConfiguration = configurations.detachedConfiguration(dependencies.create(notation))
+                    sourcesConfiguration.transitive = false
+                    def files = sourcesConfiguration.resolve()
+                    files.each { file ->
+                        copy {
+                            from(zipTree(file))
+                            into(sourcesDir.get().dir(dependency.name))
+                        }
+                    }
+                } catch (ignored) { /* no sources published */ }
+            }
+    }
+}

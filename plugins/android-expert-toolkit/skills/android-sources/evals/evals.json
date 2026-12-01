@@ -1,0 +1,41 @@
+{
+  "skill_name": "android-sources",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/android-sources okhttp how does the retry interceptor decide whether to retry",
+      "expected_output": "Artifact found in the Gradle cache, extracted or decompiled, and the retry path traced with file paths.",
+      "files": [],
+      "expectations": [
+        "checks for build/extractedSources before searching the Gradle cache",
+        "runs find-artifact.py \"okhttp\" and prefers a sources entry over a binary",
+        "runs decompile.py into ~/.cache/android-sources/<group>/<artifact>/<version>",
+        "reads or greps the extracted source and traces the execution path with file paths",
+        "modifies no artifact and uses no network"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/android-sources com.acme.nonexistent",
+      "expected_output": "No artifact in the cache: the skill suggests how to populate it and does not fetch anything.",
+      "files": [],
+      "expectations": [
+        "find-artifact.py returns nothing",
+        "suggests ./gradlew dependencies or ./gradlew assembleDebug",
+        "tells the user to check the spelling against the Maven artifact name",
+        "downloads nothing"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/android-sources coil ImageRequest",
+      "expected_output": "A project with pre-extracted sources takes the fast path and skips find and decompile.",
+      "files": [],
+      "expectations": [
+        "globs **/build/extractedSources/** for ImageRequest first",
+        "reads the matching .kt file from build/extractedSources",
+        "does not run find-artifact.py or decompile.py"
+      ]
+    }
+  ]
+}

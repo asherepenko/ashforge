@@ -1,0 +1,2 @@
+interface:
+  short_description: "Read Android library source from the Gradle cache"
