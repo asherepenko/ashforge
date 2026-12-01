@@ -1,6 +1,6 @@
 ---
 name: android-conventions
-description: "Use when analyzing pattern consistency in an Android codebase — state management, dependency injection, testing, architecture, security, performance, or accessibility. Runs detection sweeps and applies the 80/20 decision matrix. Trigger on 'check patterns', 'which DI is used', 'state management consistency', 'audit Compose patterns', 'aet check'."
+description: "Use when checking pattern consistency in an Android codebase — DI, state, testing, architecture: 'check patterns', 'which DI is used', 'aet check'. Applies the 80/20 decision matrix."
 argument-hint: "[state | di | testing | architecture | security | performance | accessibility | all] [--fresh]"
 allowed-tools: Bash(python3 *), Read, Grep, Glob
 ---

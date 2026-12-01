@@ -1,6 +1,6 @@
 ---
 name: council-advise
-description: "Use when the user wants the Avengers Council's views on a development question — a trade-off, a technology choice, how to approach a hard problem — before anything is written down. Triggers on 'ask the council', 'council advise', 'what would the council say about'. Not for grading a written plan (use /council-plan-review) or reviewing a diff (use /council-code-review)."
+description: "Use when the user wants the Avengers Council's views on a development question before anything is written: 'ask the council', 'what would the council say about'. Not for a written plan (use /council-plan-review) or a diff (use /council-code-review)."
 argument-hint: "\"<question>\" [@file ...] [--focus <area>] [--members <a,b,...>] [--debate]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Agent, SendMessage, AskUserQuestion, WebSearch, WebFetch
 ---

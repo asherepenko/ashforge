@@ -1,6 +1,6 @@
 ---
 name: android-material-design
-description: "Use when implementing or reviewing Android UI against Material Design 3, in Compose (material3) or Views/XML: which component fits, variants, theming, color, type, spacing, touch targets, M3 Expressive. Trigger on 'Material 3', 'which Material component', 'MaterialButton attributes', 'theme overlay'. Not for Compose code structure or state (use /android-expert)."
+description: "Use when picking or reviewing Material 3 components, theming and spacing in Compose or Views: 'Material 3', 'which Material component', 'theme overlay'. Not for Compose code structure (use /android-expert)."
 argument-hint: "[component or topic] [question]"
 allowed-tools: Bash(python3 *), Bash(android docs *), WebFetch, Read, Grep, Glob
 ---

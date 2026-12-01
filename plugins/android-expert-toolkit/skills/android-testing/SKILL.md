@@ -1,6 +1,6 @@
 ---
 name: android-testing
-description: "Use when writing or reviewing Android/Kotlin unit tests — ViewModels, reducers, validators, mappers, use cases, repositories with fakes, Flow/StateFlow emissions. Trigger on 'write tests for', 'unit test this ViewModel', 'fake repository', 'Turbine', 'what edge cases am I missing', 'review these tests'. Not for test infrastructure or screenshot/E2E tooling (use /testing-setup)."
+description: "Use when writing or reviewing Android/Kotlin unit tests — ViewModels, repositories with fakes, Flow emissions: 'write tests for', 'fake repository', 'what edge cases am I missing'. Not for test infrastructure (use /testing-setup)."
 argument-hint: "[class or file under test]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---

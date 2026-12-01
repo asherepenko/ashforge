@@ -1,6 +1,6 @@
 ---
 name: council-code-review
-description: "Use when reviewing code changes, diffs, pull requests, or specific files with the Avengers Council. Triggers on 'council code review', 'review my changes before merge', 'review this PR'. For plan/architecture reviews, use /council-plan-review instead."
+description: "Use when reviewing code changes, a diff, a PR or files with the Avengers Council: 'council code review', 'review my changes before merge'. Not for plans (use /council-plan-review)."
 argument-hint: "[--pr <n> | --diff | --files <paths>] [--focus <area>] [--quick]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Agent, SendMessage, TaskCreate, TaskUpdate, AskUserQuestion, WebSearch, WebFetch
 ---

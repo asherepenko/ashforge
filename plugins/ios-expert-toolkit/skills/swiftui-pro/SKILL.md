@@ -1,6 +1,6 @@
 ---
 name: swiftui-pro
-description: "Use when reviewing SwiftUI code for modern API use, navigation, design, accessibility, resizing, performance and hygiene, or when writing a new SwiftUI screen. Trigger on 'review my SwiftUI', 'SwiftUI best practices', 'review this view', 'build a SwiftUI screen'. Not for observation, environment, ForEach identity, deprecated-API lookups or localization alone (use /swiftui-specialist)."
+description: "Use when reviewing SwiftUI code or writing a new SwiftUI screen: 'review my SwiftUI', 'SwiftUI best practices', 'build a SwiftUI screen'. Not for observation, ForEach identity or deprecated-API lookups alone (use /swiftui-specialist)."
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: ios-expert
-description: "Use when building, structuring or reviewing iOS app code — SwiftUI, @Observable, TCA, SwiftData, Swift concurrency, navigation, testing, App Intents, Instruments, Xcode builds. Routes to the matching reference, skill, Xcode MCP tool or iOS agent. Trigger on 'how should I build X on iOS', 'review this iOS code', 'iOS architecture'. Not for server-side Swift or non-Apple platforms."
+description: "Use when building, structuring or reviewing iOS app code: 'how should I build X on iOS', 'review this iOS code', 'iOS architecture'. Routes to the matching skill, Xcode MCP tool or agent. Not for server-side Swift."
 argument-hint: "[question or topic] — e.g. 'SwiftData migration', 'deep links', 'Swift 6 data race'"
 allowed-tools: Read, Grep, Glob, Bash, Skill, Agent
 ---

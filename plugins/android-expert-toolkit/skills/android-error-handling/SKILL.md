@@ -1,6 +1,6 @@
 ---
 name: android-error-handling
-description: "Use when defining or reviewing how an Android/Kotlin app handles failures — typed error hierarchies, exceptions converted at the catching layer, Result/Either, try/catch around suspend calls, CancellationException, error-to-string mapping. Trigger on 'error handling', 'typed errors', 'catch (e: Exception)', 'Unknown error'. Not for crash/ANR diagnosis (use /anr-audit-and-fix or /android-profiler)."
+description: "Use when defining or reviewing how Android/Kotlin code handles failures — typed errors, Result, catching around suspend calls: 'error handling', 'catch (e: Exception)'. Not for crash or ANR diagnosis (use /anr-audit-and-fix)."
 argument-hint: "[file, layer, or error type]"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---

@@ -1,6 +1,6 @@
 ---
 name: council-plan-review
-description: "Use when reviewing planning decisions, design specs, PRDs, or architectural plans with the Avengers Council. Triggers on 'review my plan', 'council feedback on this design', 'sanity check this approach', 'review this plan file', 'council review the plan'. Works on files (@path), free-text topics, or auto-detects plan files. For code/diff reviews, use /council-code-review instead."
+description: "Use when reviewing a plan, design spec, PRD or architecture with the Avengers Council: 'review my plan', 'council review the plan', 'sanity check this approach'. Not for diffs (use /council-code-review)."
 argument-hint: "[topic | @file] [--focus <area>] [--quick]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Agent, SendMessage, TaskCreate, TaskUpdate, AskUserQuestion, WebSearch, WebFetch
 ---
