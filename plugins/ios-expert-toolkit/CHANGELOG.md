@@ -4,6 +4,17 @@ All notable changes to the iOS Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for removed or renamed skills and agents, minor for new ones, patch for docs and reference fixes.
 
+## [1.1.9] - 2026-12-02
+
+### Fixed
+
+- All five agents list `mcp__plugin_ios-expert-toolkit_xcode__*` in `tools`, so they can call the Xcode MCP; `swiftui-expert` could not run `RenderPreview` before.
+
+### Changed
+
+- `/ios-conventions`, `/ios-error-handling`, `/ios-expert`, `/ios-testing`, `/swiftui-pro` and `/tca` add the Xcode MCP tools to `allowed-tools`.
+- Agents and `/ios-error-handling`, `/ios-testing`, `/swiftui-pro` and `/tca` name the Xcode MCP tools to verify with (`XcodeRefreshCodeIssuesInFile`, `RenderPreview`, `RunSomeTests`, `GetTestList`, `XcodeListTargets`), with `xcodebuild` as the fallback.
+
 ## [1.1.8] - 2026-12-01
 
 ### Changed

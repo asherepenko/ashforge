@@ -4,6 +4,17 @@ All notable changes to the Android Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html), scoped as described in `CLAUDE.md`: major for breaking skill or agent contract changes, minor for new skills, agents, or pipeline types, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [4.8.3] - 2026-12-02
+
+### Fixed
+
+- All five agents list `mcp__plugin_android-expert-toolkit_kotlinlang__*` in `tools`, so they can call the kotlinlang MCP.
+
+### Changed
+
+- `/android-conventions`, `/android-error-handling`, `/android-expert`, `/android-material-design`, `/android-sources` and `/android-testing` add the kotlinlang MCP tools to `allowed-tools`.
+- `android-developer`, `android-architect`, `android-testing-specialist`, `gradle-build-engineer` and `/android-error-handling` check Kotlin language, coroutines and compiler-option facts with `search_kotlinlang` and `get_kotlinlang_page`.
+
 ## [4.8.2] - 2026-12-01
 
 ### Changed
