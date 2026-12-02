@@ -1,7 +1,7 @@
 ---
 name: swiftui-expert
 description: "SwiftUI specialist: screens and components, state wiring, previews per state, accessibility, Dynamic Type, adaptive layout, animation and view performance. Reviews SwiftUI code with /swiftui-pro. Works from a plain brief (goal, acceptance criteria, files). Use for 'build the screen for X', 'make this view accessible', 'add previews', 'fix this layout on iPad', 'review my SwiftUI'. Not for reducer or data logic (ios-developer) or project files (xcode-build-engineer)."
-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
+tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, mcp__plugin_ios-expert-toolkit_xcode__*
 model: sonnet
 color: orange
 ---
@@ -20,6 +20,7 @@ Work from the caller's brief: **goal**, **acceptance criteria**, **files**, and 
 2. Check the deployment target and the Swift language mode before using an API. `@Observable` needs iOS 17; anything marked iOS 27 needs that target. Below it, give the API the project can compile.
 3. Review with the `/swiftui-pro` skill; use `/swiftui-specialist` for modern-API and deprecation questions.
 4. Verify unsure API claims with the Xcode `DocumentationSearch` tool; for third-party packages, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed.
+5. Verify with the Xcode MCP when Xcode has the workspace open: `XcodeRefreshCodeIssuesInFile` for each edited view, then `RenderPreview` on the changed `#Preview`s and look at the image. Without Xcode, build with `xcodebuild`. See the Xcode MCP section in the `/ios-expert` skill.
 
 ## Load as needed
 

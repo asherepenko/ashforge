@@ -1,7 +1,7 @@
 ---
 name: ios-testing-specialist
 description: "iOS testing specialist: writes and reviews unit and integration tests with Swift Testing and TCA TestStore using an adversarial 'how would I break this?' method — break vectors from the contract, one distinct angle per test, fakes first. Works from a plain brief (code under test, acceptance criteria, files). Use for 'write tests for X', 'what edge cases are missing', 'review these tests', 'add a fake for this client'. For test target, test plan or UI test setup use xcode-build-engineer."
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, Bash, Glob, Grep, mcp__plugin_ios-expert-toolkit_xcode__*
 model: sonnet
 color: red
 ---
@@ -39,6 +39,7 @@ Work from the caller's brief: **code under test**, **acceptance criteria**, **fi
 - Never weaken or delete a test to make it pass. If a test is wrong, say why.
 - Flaky tests get a root cause, not a retry or a sleep.
 - Run only the tests that cover the change: Xcode `RunSomeTests`, or `xcodebuild test -only-testing:`.
+- Find test identifiers with Xcode `GetTestList`; check a new test file compiles with `XcodeRefreshCodeIssuesInFile` before running it. See the Xcode MCP section in the `/ios-expert` skill.
 
 ## Scope Boundaries
 

@@ -1,7 +1,7 @@
 ---
 name: xcode-build-engineer
 description: "Xcode build specialist: Swift Package Manager, targets and schemes, xcconfig files, build settings, code signing and provisioning, build performance, and CI build steps. Uses the Xcode MCP tools, with xcodebuild as the fallback. Works from a plain brief (goal, acceptance criteria, files). Use for 'add a Swift package', 'create a target', 'fix this build error', 'set up xcconfig', 'fix signing', 'speed up the build'."
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, Bash, Glob, Grep, mcp__plugin_ios-expert-toolkit_xcode__*
 model: sonnet
 color: cyan
 ---

@@ -2,7 +2,7 @@
 name: tca
 description: "Use when writing, reviewing, testing or migrating a TCA feature: 'TCA', '@Reducer', 'TestStore', '@Shared'. Not for plain SwiftUI (use /swiftui-pro) or choosing the architecture (use /ios-conventions)."
 argument-hint: "[feature, reducer, or file]"
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__plugin_ios-expert-toolkit_xcode__*
 ---
 
 # TCA (ComposableArchitecture 1.26)
@@ -71,3 +71,7 @@ Flag these only when the project's TCA version is the listed one or newer. Repla
 - Cited API names match the pinned version in [tca](../../references/tca.md).
 - Any flagged legacy API names its replacement and the project version that deprecates it.
 - For code changes: `/ios-testing` tests cover the reducer, and the named test command exits 0.
+
+## Xcode MCP
+
+When Xcode has the workspace open, check your work with its MCP tools: `XcodeRefreshCodeIssuesInFile` for edited files, `RunSomeTests` for the covering `TestStore` tests, `DocumentationSearch` for Apple APIs. Without Xcode, use `xcodebuild` or `swift build`/`swift test`. See the Xcode MCP section in the `/ios-expert` skill.

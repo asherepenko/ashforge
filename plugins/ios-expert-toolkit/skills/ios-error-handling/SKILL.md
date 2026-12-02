@@ -2,7 +2,7 @@
 name: ios-error-handling
 description: "Use when defining or reviewing how iOS/Swift code handles failures — error enums, typed throws, CancellationError, user-facing messages: 'error handling', 'try? hides errors', 'catch {}'. Not for testing errors (use /ios-testing)."
 argument-hint: "[file, layer, or error type]"
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__plugin_ios-expert-toolkit_xcode__*
 ---
 
 # iOS Error Handling
@@ -156,3 +156,7 @@ Related: pattern detection → [/ios-conventions](../ios-conventions/SKILL.md).
 
 - Findings cite file and line for each rule broken, or state that the sweep found none.
 - Any code change was compiled or tested, and the command and its exit code are shown.
+
+## Xcode MCP
+
+When Xcode has the workspace open, check your work with its MCP tools: `XcodeRefreshCodeIssuesInFile` for edited files (typed-throws and `Sendable` errors show here), `DocumentationSearch` for Apple error types. Without Xcode, use `xcodebuild` or `swift build`/`swift test`. See the Xcode MCP section in the `/ios-expert` skill.

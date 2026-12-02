@@ -2,7 +2,7 @@
 name: ios-expert
 description: "Use when building, structuring or reviewing iOS app code: 'how should I build X on iOS', 'review this iOS code', 'iOS architecture'. Routes to the matching skill, Xcode MCP tool or agent. Not for server-side Swift."
 argument-hint: "[question or topic] — e.g. 'SwiftData migration', 'deep links', 'Swift 6 data race'"
-allowed-tools: Read, Grep, Glob, Bash, Skill, Agent
+allowed-tools: Read, Grep, Glob, Bash, Skill, Agent, mcp__plugin_ios-expert-toolkit_xcode__*
 ---
 
 # iOS Expert

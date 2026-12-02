@@ -2,7 +2,7 @@
 name: ios-testing
 description: "Use when writing or reviewing iOS/Swift unit tests — view models, fakes, async and @MainActor code: 'write tests for', 'fake client', 'what edge cases am I missing'. Not for TestStore (use /tca) or Swift Testing API detail (use /swift-testing-expert)."
 argument-hint: "[type or file under test]"
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__plugin_ios-expert-toolkit_xcode__*
 ---
 
 # iOS Testing
@@ -103,3 +103,7 @@ When asked to write tests, show the break-vector list first (one line each, mark
 - The break-vector list is shown, each vector marked kept or skipped with a reason.
 - For written tests: the named test command exits 0 and its summary line is shown.
 - For a review: missing vectors and redundant pairs are named per test.
+
+## Xcode MCP
+
+When Xcode has the workspace open, check your work with its MCP tools: `GetTestList` to find test identifiers, `XcodeRefreshCodeIssuesInFile` for edited test files, `RunSomeTests` for only the tests that cover the change. Without Xcode, use `xcodebuild` or `swift build`/`swift test`. See the Xcode MCP section in the `/ios-expert` skill.

@@ -1,7 +1,7 @@
 ---
 name: swiftui-pro
 description: "Use when reviewing SwiftUI code or writing a new SwiftUI screen: 'review my SwiftUI', 'SwiftUI best practices', 'build a SwiftUI screen'. Not for observation, ForEach identity or deprecated-API lookups alone (use /swiftui-specialist)."
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Skill
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Skill, mcp__plugin_ios-expert-toolkit_xcode__*
 ---
 
 <!-- Adapted from twostraws SwiftUI-Agent-Skill swiftui-pro (MIT, https://github.com/twostraws/SwiftUI-Agent-Skill); deprecated-API, data-flow and localization checks delegate to Apple's swiftui-specialist, views.md trimmed to rules Apple does not cover. See FORK.md. -->
@@ -124,3 +124,7 @@ End of example.
 - Each finding names its file, line, rule and a before/after snippet.
 - The review ends with a prioritized summary, or states that no issues were found.
 - Each rule cited traces to a loaded /swiftui-pro or `/swiftui-specialist` reference.
+
+## Xcode MCP
+
+When Xcode has the workspace open, check your work with its MCP tools: `RenderPreview` to look at a changed `#Preview`, `XcodeRefreshCodeIssuesInFile` for compiler warnings, `DocumentationSearch` for current API usage. Without Xcode, use `xcodebuild` or `swift build`/`swift test`. See the Xcode MCP section in the `/ios-expert` skill.
