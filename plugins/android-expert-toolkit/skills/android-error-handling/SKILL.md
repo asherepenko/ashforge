@@ -2,7 +2,7 @@
 name: android-error-handling
 description: "Use when defining or reviewing how Android/Kotlin code handles failures — typed errors, Result, catching around suspend calls: 'error handling', 'catch (e: Exception)'. Not for crash or ANR diagnosis (use /anr-audit-and-fix)."
 argument-hint: "[file, layer, or error type]"
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__plugin_android-expert-toolkit_kotlinlang__*
 ---
 
 # Android Error Handling
@@ -55,6 +55,8 @@ Expected failures are values, not exceptions. The layer that owns a failure catc
 7. **Retry is an action.** Recoverable errors render a retry control that dispatches an action to the ViewModel; error state never stores a `() -> Unit`.
 8. **Programming errors still crash.** `IllegalStateException` from a broken invariant, `NullPointerException`, and similar bugs are not converted into user errors; let them reach the crash reporter. Catch-alls at the top of a flow should log and rethrow or report, not hide.
 9. **Log once, at the catching layer,** with the exception attached; never log tokens or PII.
+
+- Check `Result`, `runCatching` and `CancellationException` semantics with the `kotlinlang` MCP (`search_kotlinlang`, then `get_kotlinlang_page`) when unsure.
 
 ## Review checklist
 

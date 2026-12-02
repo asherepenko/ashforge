@@ -2,7 +2,7 @@
 name: android-sources
 description: "Use when checking how an Android library really behaves by reading its source or decompiling a JAR/AAR: 'library internals', 'read the source of', 'decompile this AAR'. Not for documented API usage (use a docs lookup)."
 argument-hint: "<library> [<class-or-query>]"
-allowed-tools: Bash(python3 *), Bash(fd *), Bash(find *), Read, Grep, Glob
+allowed-tools: Bash(python3 *), Bash(fd *), Bash(find *), Read, Grep, Glob, mcp__plugin_android-expert-toolkit_kotlinlang__*
 ---
 
 # Android Sources

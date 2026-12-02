@@ -1,7 +1,7 @@
 ---
 name: compose-expert
 description: "Jetpack Compose specialist: screens and components, Route/Screen split, Material 3, theming, previews per state, accessibility, adaptive layouts, and Compose performance. Works from a plain brief (goal, acceptance criteria, files). Use for 'build the screen for X', 'make this composable accessible', 'add previews', 'fix this recomposition/jank', 'make this work on tablets'. Not for ViewModel or data logic (android-developer) or build files (gradle-build-engineer)."
-tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
+tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, mcp__plugin_android-expert-toolkit_kotlinlang__*
 model: sonnet
 color: magenta
 ---

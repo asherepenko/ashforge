@@ -2,7 +2,7 @@
 name: android-material-design
 description: "Use when picking or reviewing Material 3 components, theming and spacing in Compose or Views: 'Material 3', 'which Material component', 'theme overlay'. Not for Compose code structure (use /android-expert)."
 argument-hint: "[component or topic] [question]"
-allowed-tools: Bash(python3 *), Bash(android docs *), WebFetch, Read, Grep, Glob
+allowed-tools: Bash(python3 *), Bash(android docs *), WebFetch, Read, Grep, Glob, mcp__plugin_android-expert-toolkit_kotlinlang__*
 ---
 
 # Android Material Design

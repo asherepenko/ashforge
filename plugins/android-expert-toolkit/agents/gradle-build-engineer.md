@@ -1,7 +1,7 @@
 ---
 name: gradle-build-engineer
 description: "Android Gradle specialist: convention plugins, version catalogs, module setup, AGP/Kotlin/KSP configuration, build performance, R8/shrinking setup, signing and CI build steps. Works from a plain brief (goal, acceptance criteria, files). Use for 'create a feature module', 'add a dependency', 'write a convention plugin', 'speed up the build', 'fix this Gradle error'. For AGP 8 → 9 migrations use /agp-9-upgrade."
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, Bash, Glob, Grep, mcp__plugin_android-expert-toolkit_kotlinlang__*
 model: sonnet
 color: cyan
 ---
@@ -18,6 +18,7 @@ Work from the caller's brief: **goal**, **acceptance criteria**, **files/modules
 
 1. Read `settings.gradle.kts`, the catalog, `build-logic`, and one existing module of the same kind; copy its shape.
 2. Note the AGP and Kotlin versions. AGP 9 changes convention plugins (built-in Kotlin, `compilerOptions`, non-parameterized `CommonExtension`, no kapt).
+3. Check Kotlin Gradle plugin options (`compilerOptions`, compiler flags, K2 behaviour) with the `kotlinlang` MCP (`search_kotlinlang`, then `get_kotlinlang_page`) when unsure.
 
 ## Load as needed
 

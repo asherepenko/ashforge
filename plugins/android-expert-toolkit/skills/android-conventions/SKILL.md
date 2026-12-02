@@ -2,7 +2,7 @@
 name: android-conventions
 description: "Use when checking pattern consistency in an Android codebase — DI, state, testing, architecture: 'check patterns', 'which DI is used', 'aet check'. Applies the 80/20 decision matrix."
 argument-hint: "[state | di | testing | architecture | security | performance | accessibility | all] [--fresh]"
-allowed-tools: Bash(python3 *), Read, Grep, Glob
+allowed-tools: Bash(python3 *), Read, Grep, Glob, mcp__plugin_android-expert-toolkit_kotlinlang__*
 ---
 
 # Android Expert Pattern Check

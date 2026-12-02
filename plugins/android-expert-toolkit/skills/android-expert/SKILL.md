@@ -2,7 +2,7 @@
 name: android-expert
 description: "Use when building, structuring or reviewing Android app code: 'how should I build X on Android', 'review this Android code', 'Android architecture'. Routes to the matching skill or agent. Not for backend Kotlin."
 argument-hint: "[question or topic] — e.g. 'Room offline-first', 'ViewModel error state', 'AGP 9 convention plugin'"
-allowed-tools: Read, Grep, Glob, Bash(android docs *), Skill, Agent
+allowed-tools: Read, Grep, Glob, Bash(android docs *), Skill, Agent, mcp__plugin_android-expert-toolkit_kotlinlang__*
 ---
 
 # Android Expert

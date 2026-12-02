@@ -2,7 +2,7 @@
 name: android-testing
 description: "Use when writing or reviewing Android/Kotlin unit tests — ViewModels, repositories with fakes, Flow emissions: 'write tests for', 'fake repository', 'what edge cases am I missing'. Not for test infrastructure (use /testing-setup)."
 argument-hint: "[class or file under test]"
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__plugin_android-expert-toolkit_kotlinlang__*
 ---
 
 # Android Testing

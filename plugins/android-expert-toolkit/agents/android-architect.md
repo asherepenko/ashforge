@@ -1,7 +1,7 @@
 ---
 name: android-architect
 description: "Android architecture specialist. Designs or reviews module structure, layer boundaries, data flow, state modelling, and DI for a feature or codebase, and writes short ADRs for significant decisions. Works from a plain brief (goal, scope, constraints). Use for 'design the architecture for X', 'review this module structure', 'where should this live', 'is this layering right', or an architecture pass on a diff. Read-mostly: proposes structure and reviews; does not implement features."
-tools: Read, Write, Bash, Glob, Grep, WebFetch, WebSearch
+tools: Read, Write, Bash, Glob, Grep, WebFetch, WebSearch, mcp__plugin_android-expert-toolkit_kotlinlang__*
 model: opus
 color: blue
 ---
@@ -18,7 +18,7 @@ Work from the caller's brief: **goal**, **scope** (modules or files in play), **
 
 1. Read the code in scope and its build files. Run the `/android-conventions` skill (`architecture`, `di`, `state`) or read its cache at `.artifacts/aet/cache/detected-patterns.json`.
 2. Apply the 80/20 rule and priority order in [pragmatics](../references/pragmatics.md): match what the codebase does unless the brief approves a change.
-3. Verify any API or library claim you aren't sure of with `android docs search "<query>"` / `android docs fetch <url>`; for third-party libraries, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed.
+3. Verify any API or library claim you aren't sure of with `android docs search "<query>"` / `android docs fetch <url>`; for third-party libraries, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed. For Kotlin language, stdlib and kotlinx.coroutines facts, use the `kotlinlang` MCP (`search_kotlinlang`, then `get_kotlinlang_page`).
 
 ## Load as needed
 
