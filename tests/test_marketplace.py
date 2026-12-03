@@ -1,4 +1,6 @@
-"""Marketplace wiring: every plugin is listed in both marketplaces with a consistent version."""
+"""Marketplace wiring: every plugin is listed in the marketplaces it has a manifest for, with a consistent version.
+
+A plugin without .codex-plugin/plugin.json is Claude-only (for example an LSP plugin; Codex has no language server plugins)."""
 import json
 import re
 from pathlib import Path
@@ -40,9 +42,11 @@ def problems(root=ROOT):
             out.append(f"{name}: missing from claude marketplace")
         elif claude[name].get("version") != version:
             out.append(f"{name}: claude marketplace version {claude[name].get('version')} != {version}")
-        if name not in codex:
-            out.append(f"{name}: missing from codex marketplace")
         codex_manifest = d / ".codex-plugin/plugin.json"
+        if codex_manifest.exists() and name not in codex:
+            out.append(f"{name}: missing from codex marketplace")
+        if not codex_manifest.exists() and name in codex:
+            out.append(f"{name}: in codex marketplace without a codex manifest")
         if codex_manifest.exists() and load(codex_manifest)["version"] != version:
             out.append(f"{name}: codex manifest version differs from {version}")
         if changelog_version(d) != version:
