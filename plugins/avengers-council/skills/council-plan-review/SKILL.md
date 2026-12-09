@@ -39,6 +39,7 @@ Parse the arguments:
 - **Topic or file**: free-text topic OR `@file-path` (plan file, PRD, spec, any .md) OR empty (auto-detect)
 - **--focus <area>**: optional filter — `security|mobile|architecture|testing|delivery|frontend|backend|devops|data`
 - **--quick**: optional — run 3-member quorum instead of full council
+- **--recheck <previous verdict path>**: optional — a later round of the same plan review: every member of that verdict checks the fixes in one pass, then the run grades and saves as usual. `/plan-review` passes it from round 2 on, with the ledger brief
 
 ## Execution Flow
 
@@ -55,6 +56,7 @@ Parse the arguments:
 
 ### Step 2 — Determine Mode
 
+- If `--recheck <previous verdict path>` is specified → Re-check Mode: [re-check-mode-later-rounds](../../references/orchestration-protocol.md#re-check-mode-later-rounds). It wins over `--quick` and needs no mode selection
 - If `--quick` is specified → Quick Mode: [quick-mode-3-member-quorum](../../references/orchestration-protocol.md#quick-mode-3-member-quorum) (use focus-to-member routing table for member picking)
 - If no flag: apply [mode-selection--cost-controlled-degradation](../../references/orchestration-protocol.md#mode-selection--cost-controlled-degradation) — Full Mode by default; autonomous downgrade to Quick Mode ONLY when all three triggers hold (hub-only transport + proportionality + user unavailable), with the mandatory in-session announcement and verdict disclosure
 

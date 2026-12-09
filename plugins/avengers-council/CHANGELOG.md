@@ -4,6 +4,12 @@ All notable changes to the Avengers Council plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for breaking skill or agent contract changes, minor for new skills, agents, or review modes, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [6.1.0] - 2026-12-10
+
+### Added
+
+- `/council-plan-review --recheck <previous verdict path>`: Re-check Mode for a later round of one plan review (`references/orchestration-protocol.md`). Every member of the previous verdict is spawned fresh and settles each earlier finding as confirmed fixed, reopened or still open, and adds new ones. The run prints a `### Council — Re-check` table, grades, scores, saves a new verdict file, and shows the required Since last run table. Before this, a plan review ran its rounds 2 and 3 as bare messages to the members left from round 1: no grade, no verdict file, and round 3 asked 5 of 9 members.
+
 ## [6.0.3] - 2026-12-01
 
 ### Changed

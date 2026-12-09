@@ -33,6 +33,7 @@ Captain America is the session the user is talking to. Never delegate the orches
 - [Phase 6 — Interactive Follow-up](#phase-6--interactive-follow-up) — post-verdict actions
 - [Phase 7 — Cleanup](#phase-7--cleanup) — teammate shutdown
 - [Quick Mode](#quick-mode-3-member-quorum) — 3-member quorum, member selection tables, abbreviated flow
+- [Re-check Mode](#re-check-mode-later-rounds) — a later round of one review: same roster, one pass, graded and saved
 
 ## Standards Detection (shared across all commands)
 
@@ -517,3 +518,42 @@ Based on `--focus` or topic analysis, pick 2 most relevant members + yourself (C
 7. Save verdict (same Phase 5)
 8. Interactive follow-up (Phase 6)
 9. Cleanup (Phase 7)
+
+## Re-check Mode (later rounds)
+
+`--recheck <previous verdict path>` runs a later round of one review, after the plan was changed to answer the previous verdict. The caller (for example `/plan-review` round 2 or 3) also passes the findings ledger and the diff since that verdict. A re-check is a council run: it prints its round table, grades, saves a new verdict file and compares with the previous one. Messaging the members left over from an earlier run is not a re-check, and neither is any round that skips the steps below.
+
+### Roster
+
+Read the previous verdict file. The roster is every member who voted in the previous verdict, optional members included. Never a subset: a member whose domain had no open finding still checks that the fixes did not break its domain. If the file names no roster, use the Full Mode roster rules (Phase 1 Step 1). Spawn fresh, per the SPAWN axis (@references/runtime-adapters.md), with the persona and the full context in the prompt; a re-check is never a message to a member left over from an earlier run, whose context still holds the old plan.
+
+### Re-check Flow
+
+1. Schedule the roster in capacity-bounded batches. Apply the timeout and quorum rules of Phase 1 Step 4.
+2. One pass, no debate rounds. Each prompt carries the review context of the changed plan, then:
+   ```
+   RE-CHECK — later round (you are [agent-name])
+
+   Previous verdict: [path]. Read your own findings and its Conditions for Approval.
+   [The caller's findings ledger and the diff since the previous verdict, verbatim]
+
+   1. For every earlier finding in your domain (yours, or one the ledger assigns to
+      your domain), answer one line: CONFIRMED FIXED | REOPENED | STILL OPEN — [evidence:
+      plan section or file:line]. A finding the ledger marks rejected needs no answer
+      unless you disagree; then REOPENED with your evidence.
+   2. NEW findings: issues in the changed text, and issues the fixes caused.
+      A real defect the last run missed still counts at its severity.
+      When the caller's brief is stricter about text the diff did not touch (the
+      plan-review ledger takes those only at HIGH, tagged missed-in-round-1), follow it.
+      A request for new features, refactors or polish outside the original scope
+      is a follow-up, never a finding.
+   3. Verdict: APPROVE / CONCERNS / REJECT, on the plan as it is now.
+   4. Weak criteria: one `weak: <slug>` line per criterion clearly below acceptable, or
+      'None'. Do not send a score.
+   ```
+3. Print the round table in chat once every member is in (or the timeout ends the pass): `### Council — Re-check (9/9 in)`, with the Phase 2 columns plus a `Settled` column (`N fixed · N reopened · N still open · N new`). Rendered markdown, never a code fence; a file write or a prose recap does not replace it.
+4. Synthesize as Phase 4 does. The findings for grading are the ones still open after this pass: REOPENED, STILL OPEN and NEW, each underlying issue once, highest severity wins. CONFIRMED FIXED findings do not count. Run `review-grade.py --ladder severity` on them for the **Quality** row, `risk-tier.py` for the **Risk** row, `domain-score.py` per member and `--average`, and `verdict.py --mode full` on this pass's votes with the same still-open counts (`--critical`, `--high`), plus `--red-lines`, `--standards` and `--missing-ac` as Phase 4 sets them, so an open HIGH can never come back APPROVED. Paste every output verbatim. The grade is never skipped: a script error reads `not scored ({reason})`.
+5. The **Since last run** table is required, from the previous verdict file: Quality, average score and each member whose score moved, then the `Findings:` line (fixed, still open, new), per @assets/verdict-template.md. Set Run Mode to `Re-check of <previous verdict path>`.
+6. Save per Phase 5 under a new timestamped name. A re-check never overwrites the previous verdict file: each round keeps its own record.
+7. Show the verdict in chat per Phase 5 step 6. When a caller drives the rounds (`/plan-review`), skip the Phase 6 menu and return: the caller routes the verdict. Otherwise run Phase 6 as usual.
+8. Cleanup (Phase 7).

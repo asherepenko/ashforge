@@ -32,7 +32,7 @@ For full consensus rules and severity guidelines, see @references/verdict-rules.
 [What was reviewed]
 
 ## Run Mode
-[Full Council | Quick Mode (--quick) | Quick Mode — cost-controlled degradation from Full Council | Single-orchestrator fallback]
+[Full Council | Quick Mode (--quick) | Quick Mode — cost-controlled degradation from Full Council | Re-check of `[previous verdict path]` | Single-orchestrator fallback]
 
 Research: <member> (<status>), … | skipped — no web tools
 [Status is completed, partial, failed (<reason>), or unavailable, per research-protocol.md. A member outside the Quick roster reads `<member> not in roster`. Disclosure only: it never changes the verdict.]
@@ -50,7 +50,7 @@ Research: <member> (<status>), … | skipped — no web tools
 | **Vote** | [N approve · N concerns · N reject (N voters)] |
 | **Score** | [X.X/10 avg] |
 
-Since last run (re-review only — omit otherwise). Member rows list only members whose score moved:
+Since last run (re-review or re-check only — omit otherwise). Member rows list only members whose score moved:
 
 | | Last run | Now | Trend |
 |---|--------|-----|-------|

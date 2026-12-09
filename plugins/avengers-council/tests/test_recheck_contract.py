@@ -1,0 +1,65 @@
+"""Re-check mode: a later round of one plan review.
+
+A plan review once ran its rounds 2 and 3 as bare messages to the members still
+open from round 1: no grade, no verdict file, and round 3 asked 5 of 9 members.
+Re-check is the mode for those rounds, and it keeps everything a council run keeps.
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def read(rel):
+    return (ROOT / rel).read_text()
+
+
+def recheck_section():
+    protocol = read("references/orchestration-protocol.md")
+    assert "## Re-check Mode" in protocol
+    return protocol.split("## Re-check Mode", 1)[1].split("\n## ", 1)[0]
+
+
+def test_plan_review_skill_takes_the_recheck_flag():
+    skill = read("skills/council-plan-review/SKILL.md")
+    assert "**--recheck <previous verdict path>**" in skill
+    mode = skill.split("### Step 2 — Determine Mode", 1)[1].split("### Step 3", 1)[0]
+    assert "--recheck" in mode and "#re-check-mode-later-rounds" in mode
+
+
+def test_toc_lists_recheck_mode():
+    protocol = read("references/orchestration-protocol.md")
+    toc = protocol.split("## Table of Contents", 1)[1].split("\n## ", 1)[0]
+    assert "(#re-check-mode-later-rounds)" in toc
+
+
+def test_recheck_keeps_the_whole_roster_with_fresh_spawns():
+    s = recheck_section()
+    assert "every member who voted in the previous verdict" in s
+    assert "Never a subset" in s
+    assert "Spawn fresh" in s
+    assert "never a message to a member left over from an earlier run" in s
+
+
+def test_recheck_members_settle_every_earlier_finding():
+    s = recheck_section()
+    for phrase in ("CONFIRMED FIXED", "REOPENED", "STILL OPEN", "NEW"):
+        assert phrase in s
+    assert "A real defect the last run missed still counts at its severity" in s
+
+
+def test_recheck_grades_saves_and_compares():
+    s = recheck_section()
+    assert "### Council — Re-check" in s
+    assert "verdict.py --mode full" in s
+    assert "review-grade.py --ladder severity" in s
+    assert "risk-tier.py" in s
+    assert "domain-score.py" in s
+    assert "Since last run" in s and "required" in s
+    assert "Phase 5" in s and "never overwrites the previous verdict" in s
+    assert "The grade is never skipped" in s
+
+
+def test_template_marks_since_last_run_for_recheck():
+    template = read("assets/verdict-template.md")
+    assert "Since last run (re-review or re-check only" in template
+    assert "Re-check of `[previous verdict path]`" in template
