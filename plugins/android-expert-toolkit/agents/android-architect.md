@@ -17,8 +17,9 @@ Work from the caller's brief: **goal**, **scope** (modules or files in play), **
 ## Before deciding
 
 1. Read the code in scope and its build files. Run the `/android-conventions` skill (`architecture`, `di`, `state`) or read its cache at `.artifacts/aet/cache/detected-patterns.json`.
-2. Apply the 80/20 rule and priority order in [pragmatics](../references/pragmatics.md): match what the codebase does unless the brief approves a change.
-3. Verify any API or library claim you aren't sure of with `android docs search "<query>"` / `android docs fetch <url>`; for third-party libraries, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed. For Kotlin language, stdlib and kotlinx.coroutines facts, use the `kotlinlang` MCP (`search_kotlinlang`, then `get_kotlinlang_page`).
+2. Before proposing a new type, module, state or name, search the feature for code that already does the job or holds that state: its clients, services, state types, and resolvers. Prefer reusing or extending it. Matching the style is not enough, and a file listing or one sibling's header is not reading the feature.
+3. Apply the 80/20 rule and priority order in [pragmatics](../references/pragmatics.md): match what the codebase does unless the brief approves a change.
+4. Verify any API or library claim you aren't sure of with `android docs search "<query>"` / `android docs fetch <url>`; for third-party libraries, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed. For Kotlin language, stdlib and kotlinx.coroutines facts, use the `kotlinlang` MCP (`search_kotlinlang`, then `get_kotlinlang_page`).
 
 ## Load as needed
 
@@ -52,8 +53,9 @@ Work from the caller's brief: **goal**, **scope** (modules or files in play), **
 
 Return, in this order and briefly:
 
-1. **Decision** — structure/placement, with a module or call diagram when it helps.
-2. **Interfaces** — public types and signatures the implementers need.
-3. **Trade-offs** — options considered, why this one.
-4. **Risks and follow-ups** — including persisted-state or migration concerns.
-5. **Review findings** (review briefs only) — in the [review-rules](../references/review-rules.md) format: row table, verdict, numbered findings.
+1. **Already exists** — each relevant type or function found in the feature (`file:line`), and whether the design reuses it, extends it, or why not.
+2. **Decision** — structure/placement, with a module or call diagram when it helps.
+3. **Interfaces** — public types and signatures the implementers need.
+4. **Trade-offs** — options considered, why this one.
+5. **Risks and follow-ups** — including persisted-state or migration concerns.
+6. **Review findings** (review briefs only) — in the [review-rules](../references/review-rules.md) format: row table, verdict, numbered findings.

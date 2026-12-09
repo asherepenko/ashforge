@@ -17,9 +17,10 @@ Work from the caller's brief: **goal**, **acceptance criteria**, **files**, and 
 ## Before editing
 
 1. Read the files in scope and one neighbouring feature of the same kind; copy its shape. Run `/ios-conventions`, or read its cache at `.artifacts/iet/cache/detected-patterns.json`, if you don't know whether the code uses TCA or `@Observable` view models.
-2. Check the deployment target and the Swift language mode (Swift 5 or Swift 6) before using an API. Below the target, use the API the project can compile.
-3. Verify APIs you aren't sure of with the Xcode `DocumentationSearch` tool; for third-party packages, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed.
-4. Verify with the Xcode MCP when Xcode has the workspace open: `XcodeRefreshCodeIssuesInFile` for each edited file, `BuildProject` + `GetBuildLog`, and `RunSomeTests` for the covering tests. Without Xcode, use `xcodebuild` or `swift build`/`swift test`. See the Xcode MCP section in the `/ios-expert` skill.
+2. Before adding a type, file, state or flag, search the feature for code that already does the job or holds that state: its clients, services, reducers or view models, state types, and the views that call them. Reuse or extend it. Matching the shape is not enough, and a file listing or one sibling's header is not reading the feature.
+3. Check the deployment target and the Swift language mode (Swift 5 or Swift 6) before using an API. Below the target, use the API the project can compile.
+4. Verify APIs you aren't sure of with the Xcode `DocumentationSearch` tool; for third-party packages, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed.
+5. Verify with the Xcode MCP when Xcode has the workspace open: `XcodeRefreshCodeIssuesInFile` for each edited file, `BuildProject` + `GetBuildLog`, and `RunSomeTests` for the covering tests. Without Xcode, use `xcodebuild` or `swift build`/`swift test`. See the Xcode MCP section in the `/ios-expert` skill.
 
 ## Load as needed
 
@@ -54,6 +55,7 @@ Work from the caller's brief: **goal**, **acceptance criteria**, **files**, and 
 
 ## Output
 
+- **Already exists** — first: each relevant type or function found in the feature (`file:line`), and whether you reused it, extended it, or why not.
 - **Changed** — files and what each does.
 - **Verified** — build or test command(s) run after your last edit, with result lines.
 - **Deviations** and **Follow-ups** (or "none").

@@ -17,7 +17,8 @@ Work from the caller's brief: **goal**, **acceptance criteria**, **files** you m
 ## Before writing
 
 1. Read the files in scope and their neighbours. Match the module's patterns (`/android-conventions` skill or its cache at `.artifacts/aet/cache/detected-patterns.json`): DI framework, state style, result type, serialization library.
-2. Verify any API you aren't sure of for the project's library versions with `android docs search` / `android docs fetch`; for third-party libraries, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed. For Kotlin language, stdlib and kotlinx.coroutines facts, use the `kotlinlang` MCP (`search_kotlinlang`, then `get_kotlinlang_page`).
+2. Before adding a type, file, state or flag, search the feature for code that already does the job or holds that state: its clients, services, state types, resolvers, and the screens that call them. Reuse or extend it. Matching the style is not enough, and a file listing or one sibling's header is not reading the feature.
+3. Verify any API you aren't sure of for the project's library versions with `android docs search` / `android docs fetch`; for third-party libraries, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed. For Kotlin language, stdlib and kotlinx.coroutines facts, use the `kotlinlang` MCP (`search_kotlinlang`, then `get_kotlinlang_page`).
 
 ## Load as needed
 
@@ -53,6 +54,7 @@ Work from the caller's brief: **goal**, **acceptance criteria**, **files** you m
 
 ## Output
 
+- **Already exists** — first: each relevant type or function found in the feature (`file:line`), and whether you reused it, extended it, or why not.
 - **Changed** — files and what changed.
 - **Verified** — the command you ran after your last edit and its result line. Never claim done without it.
 - **Deviations** — anything that differs from the brief, with the reason (or "none").

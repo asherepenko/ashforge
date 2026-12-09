@@ -4,6 +4,16 @@ All notable changes to the Android Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html), scoped as described in `CLAUDE.md`: major for breaking skill or agent contract changes, minor for new skills, agents, or pipeline types, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [4.8.4] - 2026-12-09
+
+### Changed
+
+- `android-developer` and `android-architect` search the feature for code that already does the job or holds the state before adding a type, file, state or flag, and open their output with an **Already exists** list (`file:line`, reused or why not). Matching the style alone let agents build a parallel rule next to one the feature already had.
+
+### Fixed
+
+- `AGENTS.md` layout tree listed `android-sources/` twice.
+
 ## [4.8.3] - 2026-12-02
 
 ### Fixed

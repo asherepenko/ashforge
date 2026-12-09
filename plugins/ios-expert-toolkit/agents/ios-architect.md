@@ -17,10 +17,11 @@ Work from the caller's brief: **goal**, **scope** (targets, packages or files in
 ## Before deciding
 
 1. Run the `/ios-conventions` skill first on existing code (`architecture`, `di`, `version`), or read its cache at `.artifacts/iet/cache/detected-patterns.json`. It applies the TCA policy: match what the codebase does; start new code with TCA unless the decision rule says otherwise.
-2. Check the deployment target and the Swift language mode before recommending any API or pattern. `@Observable` and SwiftData need iOS 17; below the target, give the API the project can compile.
-3. Apply the priority order in [pragmatics](../references/pragmatics.md).
-4. Verify any API claim you aren't sure of with the Xcode `DocumentationSearch` tool; for third-party packages, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed.
-5. Read real target structure with Xcode `XcodeListTargets` and `XcodeListSchemes` when Xcode has the workspace open, rather than parsing `project.pbxproj`.
+2. Before proposing a new type, package, state or name, search the feature for code that already does the job or holds that state: its clients, services, reducers or view models, and state types. Prefer reusing or extending it. Matching the shape is not enough, and a file listing or one sibling's header is not reading the feature.
+3. Check the deployment target and the Swift language mode before recommending any API or pattern. `@Observable` and SwiftData need iOS 17; below the target, give the API the project can compile.
+4. Apply the priority order in [pragmatics](../references/pragmatics.md).
+5. Verify any API claim you aren't sure of with the Xcode `DocumentationSearch` tool; for third-party packages, use a docs lookup tool (such as a doc-lookup skill or the Context7 MCP), if one is installed.
+6. Read real target structure with Xcode `XcodeListTargets` and `XcodeListSchemes` when Xcode has the workspace open, rather than parsing `project.pbxproj`.
 
 ## Load as needed
 
@@ -53,8 +54,9 @@ Work from the caller's brief: **goal**, **scope** (targets, packages or files in
 
 Return, in this order and briefly:
 
-1. **Decision** — structure and placement, with a module or call diagram when it helps.
-2. **Interfaces** — public types and signatures the implementers need.
-3. **Trade-offs** — options considered, why this one.
-4. **Risks and follow-ups** — including data-migration concerns.
-5. **Review findings** (review briefs only) — in the [review-rules](../references/review-rules.md) format: row table, verdict, numbered findings.
+1. **Already exists** — each relevant type or function found in the feature (`file:line`), and whether the design reuses it, extends it, or why not.
+2. **Decision** — structure and placement, with a module or call diagram when it helps.
+3. **Interfaces** — public types and signatures the implementers need.
+4. **Trade-offs** — options considered, why this one.
+5. **Risks and follow-ups** — including data-migration concerns.
+6. **Review findings** (review briefs only) — in the [review-rules](../references/review-rules.md) format: row table, verdict, numbered findings.

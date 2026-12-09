@@ -4,6 +4,12 @@ All notable changes to the iOS Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for removed or renamed skills and agents, minor for new ones, patch for docs and reference fixes.
 
+## [1.1.10] - 2026-12-09
+
+### Changed
+
+- `ios-developer` and `ios-architect` search the feature for code that already does the job or holds the state before adding a type, file, state or flag, and open their output with an **Already exists** list (`file:line`, reused or why not).
+
 ## [1.1.9] - 2026-12-02
 
 ### Fixed
