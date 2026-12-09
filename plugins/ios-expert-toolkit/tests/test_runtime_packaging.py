@@ -7,6 +7,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).parent.parent
+REPO_ROOT = PROJECT_ROOT.parent.parent
 SKILL_GROUPS = ["./skills/", "./skills/community/", "./skills/xcode/"]
 
 
@@ -22,9 +23,27 @@ def codex() -> dict:
     return json.loads(read(".codex-plugin/plugin.json"))
 
 
+def version() -> str:
+    return claude()["version"]
+
+
 def test_manifest_names_and_versions_match():
     assert claude()["name"] == codex()["name"] == "ios-expert-toolkit"
-    assert claude()["version"] == codex()["version"] == "1.1.10"
+    assert version() == codex()["version"]
+    assert re.fullmatch(r"\d+\.\d+\.\d+", version()), f"not semver: {version()}"
+
+
+def test_marketplace_entry_matches_manifest():
+    marketplace = json.loads((REPO_ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    entry = next(p for p in marketplace["plugins"] if p["name"] == "ios-expert-toolkit")
+    assert "version" not in entry or entry["version"] == version()
+
+
+def test_manifest_version_has_changelog_entry():
+    """The released version is the newest CHANGELOG heading."""
+    headings = re.findall(r"^## \[(\d+\.\d+\.\d+)\]", read("CHANGELOG.md"), re.MULTILINE)
+    assert headings, "CHANGELOG.md has no version headings"
+    assert headings[0] == version(), f"manifest is {version()}, newest CHANGELOG entry is {headings[0]}"
 
 
 def test_claude_manifest_lists_skill_groups():
