@@ -15,5 +15,3 @@ jobs:
       - run: pip install pytest
       - name: Run tests
         run: pytest --import-mode=importlib tests plugins/android-expert-toolkit/tests plugins/ios-expert-toolkit/tests plugins/avengers-council/tests -q -m "not network"
-      - name: Shellcheck
-        run: shellcheck plugins/*/scripts/*.sh

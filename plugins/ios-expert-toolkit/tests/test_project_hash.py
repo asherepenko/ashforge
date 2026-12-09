@@ -2,7 +2,6 @@
 """The cache key is a content hash over every scanned file plus every project file."""
 
 import hashlib
-import importlib.util
 import re
 import shutil
 import subprocess

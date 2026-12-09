@@ -4,11 +4,23 @@
 Vendored skills (skills/community, skills/xcode) are excluded: they are upstream content.
 """
 
+import importlib.util
 import re
 from pathlib import Path
 
 import pytest
-from test_swiftui_pro_fork import REMOVED as SWIFTUI_PRO_REMOVED
+
+
+def _load_sibling(name: str):
+    # CI runs every plugin's tests from the repo root with --import-mode=importlib,
+    # which keeps this folder off sys.path, so a plain `from test_x import` fails there.
+    spec = importlib.util.spec_from_file_location(f"ios_{name}", Path(__file__).with_name(f"{name}.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+SWIFTUI_PRO_REMOVED = _load_sibling("test_swiftui_pro_fork").REMOVED
 
 
 PROJECT_ROOT = Path(__file__).parent.parent

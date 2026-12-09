@@ -5,7 +5,6 @@ import json
 import re
 from pathlib import Path
 
-import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -38,6 +37,8 @@ def problems(root=ROOT):
     for d in plugin_dirs(root):
         name = d.name
         version = load(d / ".claude-plugin/plugin.json")["version"]
+        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+            out.append(f"{name}: manifest version {version} is not semver")
         if name not in claude:
             out.append(f"{name}: missing from claude marketplace")
         elif claude[name].get("version") != version:

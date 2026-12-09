@@ -2,13 +2,10 @@
 """Pin the observable behavior of the link hooks and the sweep script: silence, exit codes, stderr."""
 
 import os
-import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-import pytest
 
 PROJECT_ROOT = Path(__file__).parent.parent
 CODEX_LINK = PROJECT_ROOT / "hooks" / "link-codex-agents.py"
