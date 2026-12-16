@@ -34,7 +34,7 @@ Check for: `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `docs/standard
 `REVIEW.md` holds the repo's own review rules: what failure looks like in this repo, paths to skip, and how to calibrate severity. The council reads it from the **base ref**, never from the change under review. A change that edits `REVIEW.md` could otherwise switch off its own review.
 
 1. **Resolve the base ref:**
-   - `--pr <n>`: `origin/<baseRefName>` from `gh pr view <n> --json baseRefName`. Run `git fetch origin <baseRefName>` first.
+   - `--pr <ref>`: `origin/<base>`, with `base` from the `pr.json` that `scripts/fetch_pr.py` wrote (GitHub or Bitbucket). Run `git fetch origin <base>` first.
    - `--diff`: `HEAD`. The change under review is the uncommitted work.
    - `--files` and plan reviews: the merge base the preflight resolves (`git merge-base HEAD origin/main`, then `main`, then `master`).
 2. **Collect candidate paths:** `REVIEW.md` at the repo root, plus `<dir>/REVIEW.md` for every parent directory of every changed file. Plan reviews have no changed files and use the root file only.

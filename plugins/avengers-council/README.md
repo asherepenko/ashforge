@@ -80,7 +80,8 @@ The toolkit ships as **skills** — invoke by intent on Claude Code or Codex CLI
 council-plan-review @.claude/plans/my-plan.md         # Review a plan file
 council-plan-review "Migrate REST to GraphQL"         # Review a topic
 council-code-review                                   # Review unstaged diff
-council-code-review --pr 123                          # Review a GitHub PR
+council-code-review --pr 123                          # Review a GitHub or Bitbucket PR
+council-code-review --pr https://bitbucket.org/ws/repo/pull-requests/283
 council-code-review --files src/auth.ts,src/db.ts     # Review specific files
 council-code-review --pr 456 --quick --focus mobile   # 3-member quick review
 council-advise "Room or SQLDelight for offline sync?" # Ask a question, get several views

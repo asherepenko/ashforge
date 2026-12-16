@@ -4,6 +4,12 @@ All notable changes to the Avengers Council plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for breaking skill or agent contract changes, minor for new skills, agents, or review modes, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [6.2.0] - 2026-12-17
+
+### Added
+
+- `/council-code-review --pr` reviews Bitbucket Cloud pull requests, not only GitHub ones. It takes a PR number (host read from `origin`) or a web URL. The new `skills/council-code-review/scripts/fetch_pr.py` fetches the PR's metadata, diff, CI checks and open inline threads from either host into one run folder; Bitbucket uses `BITBUCKET_API_TOKEN` and `BITBUCKET_EMAIL`. The diff lands in a file, so a very large PR never goes into a prompt.
+
 ## [6.1.0] - 2026-12-10
 
 ### Added

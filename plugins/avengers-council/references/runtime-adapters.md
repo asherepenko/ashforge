@@ -65,7 +65,7 @@ Preflight prints the plugin root in its `== Plugin root ==` section, computed fr
 
 ### SANDBOX — git-operation limits
 
-Managed/sandboxed worktrees (Codex App and any runtime that blocks branch creation, commits, or pushes): the review still produces its verdict — writes under `.artifacts/reviews/` work in any sandbox. What is NOT available: post-verdict actions that commit or push ("Apply suggested fixes", "Address findings now" when it would commit), re-reviews needing branch creation, and possibly `gh pr view`/`gh pr diff` without authenticated `gh` + network. Surface the limit explicitly and direct the user to the runtime's native branch-creation / hand-off-to-local controls.
+Managed/sandboxed worktrees (Codex App and any runtime that blocks branch creation, commits, or pushes): the review still produces its verdict — writes under `.artifacts/reviews/` work in any sandbox. What is NOT available: post-verdict actions that commit or push ("Apply suggested fixes", "Address findings now" when it would commit), re-reviews needing branch creation, and possibly the `--pr` fetch (`scripts/fetch_pr.py`) without network plus an authenticated `gh` (GitHub) or `BITBUCKET_API_TOKEN` (Bitbucket). Surface the limit explicitly and direct the user to the runtime's native branch-creation / hand-off-to-local controls.
 
 ### WEB — web research tools
 

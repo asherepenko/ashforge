@@ -391,7 +391,7 @@ council-code-review [--pr <number>] [--diff] [--files <paths>] [--focus <area>] 
 
 | Argument | Type | Description | Required |
 |----------|------|-------------|----------|
-| `--pr <number>` | number | Review a GitHub pull request by number | No |
+| `--pr <number\|url>` | string | Review a GitHub or Bitbucket Cloud pull request by number or web URL. Bitbucket needs `BITBUCKET_API_TOKEN` and `BITBUCKET_EMAIL` | No |
 | `--diff` | flag | Review unstaged changes (default if no args) | No |
 | `--files <paths>` | string | Review specific files (comma-separated paths) | No |
 | `--focus <area>` | string | Filter by specialty area (see `plan` command) | No |
@@ -430,7 +430,7 @@ council-code-review --pr 789
 ```
 
 **What happens:**
-1. Captain America runs `gh pr view 789` and `gh pr diff 789`
+1. Captain America runs `scripts/fetch_pr.py 789`, which uses `gh` on GitHub and the REST API on Bitbucket Cloud
 2. Reads PR description for context
 3. Full council reviews all changes in the PR
 4. Verdict considers PR metadata (title, description, labels)
