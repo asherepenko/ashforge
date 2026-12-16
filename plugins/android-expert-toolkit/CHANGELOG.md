@@ -4,6 +4,16 @@ All notable changes to the Android Expert Toolkit plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html), scoped as described in `CLAUDE.md`: major for breaking skill or agent contract changes, minor for new skills, agents, or pipeline types, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [4.8.5] - 2026-12-16
+
+### Fixed
+
+- `/android-material-design` no longer web-fetches m3.material.io: the site is a JavaScript app and a plain fetch returns an empty page. Design rules now come from the official skills, then Android's design guides, then m3.material.io in a browser tool; otherwise the answer says the guideline was not read. The MDC-Android docs are cited for API only, not as a copy of m3.material.io's guidance.
+
+### Added
+
+- `/android-material-design` routes Material topics to the vendored official skills (`/adaptive`, `/edge-to-edge`, `/navigation-3`, `/navigation-event`, `/migrate-xml-views-to-jetpack-compose`, `/jetpack-compose-performance`), and has an eval for the app bar, tabs and rail case.
+
 ## [4.8.4] - 2026-12-09
 
 ### Changed

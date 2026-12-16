@@ -28,11 +28,16 @@ android docs search "compose <component>"
 | Material components overview, links to m3.material.io | `components/material-overview` |
 | Color roles | `styles/color` |
 | dp, sp, 8 dp grid, layout grids, size classes | `layout-and-content/grids-and-units` |
+| Nav bar vs rail, tabs as secondary navigation, hiding navigation | `layout-and-content/layout-and-nav-patterns` |
 | App anatomy, common layouts, nav patterns, adapting layouts | `layout-and-content/app-anatomy`, `common-layouts`, `layout-and-nav-patterns`, `adapt-layout` |
 | Edge-to-edge, immersive content, system bars | `layout-and-content/edge-to-edge`, `immersive-content`, `foundations/system-bars` |
 | Accessibility | `foundations/accessibility` |
 | Predictive back, settings screens | `patterns/predictive-back`, `patterns/settings` |
 | Home screen widgets | `widgets/*` |
+
+### m3.material.io
+
+m3.material.io holds Material's usage guidelines, but it is a JavaScript app: a plain fetch returns only "This website requires JavaScript" (checked 2026-12-16). Read it only with a browser tool; the source order is in `/android-material-design` step 2c. The MDC-Android docs do not copy its guidance.
 
 ## Compose pages
 
@@ -51,7 +56,7 @@ Components, under `kb://android/develop/ui/compose/components/`:
 
 Text fields are under `kb://android/develop/ui/compose/text/user-input`. Swipe to dismiss is under `kb://android/develop/ui/compose/touch-input/user-interactions/swipe-to-dismiss`.
 
-The page list was checked on 2026-11-23; a new component may have a page that is not listed, so search before saying there is none. When a component has no Compose page (for example a newer M3 Expressive component), say so, take its design intent from the matching m3.material.io or Views doc, and check its API in the `androidx.compose.material3` reference or release notes, never from memory.
+The page list was checked on 2026-11-23; a new component may have a page that is not listed, so search before saying there is none. When a component has no Compose page (for example a newer M3 Expressive component), say so, take its design intent from the sources in [m3.material.io](#m3materialio) and its View attributes from the Views doc, and check its API in the `androidx.compose.material3` reference or release notes, never from memory.
 
 ## Rules
 

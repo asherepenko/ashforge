@@ -60,6 +60,19 @@
         "takes design intent from m3.material.io or the Views doc and checks the API in the androidx.compose.material3 reference or release notes",
         "does not invent composable names or parameters"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "/android-material-design should the top app bar hide on scroll, and should tabs sit inside it or move to a rail on tablets (Compose project)",
+      "expected_output": "Design rules come from the official /adaptive skill and Android's design guides; m3.material.io is never plain-fetched, and MDC docs are not passed off as the design source.",
+      "files": [],
+      "expectations": [
+        "loads the /adaptive skill for hiding app bars on scroll and nav bar to rail",
+        "fetches kb://android/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns or the Compose app-bars page",
+        "does not call WebFetch or curl on m3.material.io",
+        "does not claim the Material Components (MDC-Android) docs carry m3.material.io's guidance",
+        "if it cites m3.material.io, it read the page with a browser tool, otherwise it says the guideline was not read"
+      ]
     }
   ]
 }
