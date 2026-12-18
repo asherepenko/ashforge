@@ -89,3 +89,14 @@ def test_recheck_scopes_a_code_round_to_the_delta():
     assert "only at HIGH or above, tagged missed-in-round-1" in s
     assert "not re-raised unless the code contradicts them" in s
     assert "/verify" in s
+
+
+# In an e2e re-check a member held a finding "still open (partly)" for boundary
+# tests that were only in the earlier suggested fix, not in the recorded defect.
+# A member that strict could block a round on advice that was never a finding.
+
+
+def test_recheck_settles_the_recorded_defect_not_the_suggested_fix():
+    s = recheck_section()
+    assert "against the defect it records, not the fix it suggested" in s
+    assert "leftover advice from the earlier suggested fix is a follow-up" in s

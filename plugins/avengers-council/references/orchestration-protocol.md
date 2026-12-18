@@ -541,6 +541,9 @@ Read the previous verdict file. The roster is every member who voted in the prev
       your domain), answer one line: CONFIRMED FIXED | REOPENED | STILL OPEN — [evidence:
       plan section or file:line]. A finding the ledger marks rejected needs no answer
       unless you disagree; then REOPENED with your evidence.
+      Settle each finding against the defect it records, not the fix it suggested:
+      when the recorded defect is gone it is CONFIRMED FIXED, and any
+      leftover advice from the earlier suggested fix is a follow-up.
    2. NEW findings: issues in the changed text, and issues the fixes caused.
       A real defect the last run missed still counts at its severity.
       When the caller's brief is stricter about text the diff did not touch (the

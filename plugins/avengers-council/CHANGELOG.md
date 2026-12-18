@@ -4,6 +4,12 @@ All notable changes to the Avengers Council plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for breaking skill or agent contract changes, minor for new skills, agents, or review modes, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [6.3.1] - 2026-12-18
+
+### Fixed
+
+- Re-check Mode: members settle each earlier finding against the defect it records, not the fix it suggested. When the recorded defect is gone the finding is CONFIRMED FIXED, and leftover advice from the old suggested fix is a follow-up. In an end-to-end re-check a member held a fixed finding "still open (partly)" over boundary tests that were only in the suggested fix.
+
 ## [6.3.0] - 2026-12-18
 
 ### Added
