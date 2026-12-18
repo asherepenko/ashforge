@@ -1,7 +1,7 @@
 ---
 name: council-code-review
 description: "Use when reviewing code changes, a diff, a PR or files with the Avengers Council: 'council code review', 'review my changes before merge'. Not for plans (use /council-plan-review)."
-argument-hint: "[--pr <n> | --diff | --files <paths>] [--focus <area>] [--quick]"
+argument-hint: "[--pr <n> | --diff | --files <paths>] [--focus <area>] [--quick] [--recheck <previous verdict> --since <rev> [--settled <file>]]"
 allowed-tools: Read, Grep, Glob, Bash, Write, Agent, SendMessage, TaskCreate, TaskUpdate, AskUserQuestion, WebSearch, WebFetch
 ---
 
@@ -39,6 +39,9 @@ Parse the arguments:
 - **--files <paths>**: review specific files (comma-separated)
 - **--focus <area>**: optional filter — `security|mobile|architecture|testing|delivery|frontend|backend|devops|data`
 - **--quick**: optional — run 3-member quorum instead of full council
+- **--recheck <previous verdict path>**: a later round of the same code review, after fixes. Needs `--since`. Every member of that verdict checks the fix in one pass, then the run grades and saves as usual. `/verify` passes it in confirm rounds
+- **--since <rev>**: with `--recheck`, the commit the fix started from; the review context is the fix delta `git diff <rev>..HEAD`
+- **--settled <file>**: with `--recheck`, the caller's findings file: `open` and `fixed` lines are earlier findings to settle, the rest is settled and not re-raised
 - **--handoff**: a calling skill started this review and owns what happens next. Skip Step 1's clean-up question and the post-verdict menu. Save and show the verdict, clean up, and return.
 
 If no arguments are provided, default to `--diff` (uncommitted changes: staged + unstaged).
@@ -65,6 +68,11 @@ Depending on the argument:
 3. Run `git status` for overview
 4. Combine into a unified diff context covering all uncommitted changes (equivalent to `git diff HEAD` plus untracked-file awareness from `git status`)
 
+**`--recheck <previous verdict path>` with `--since <rev>`:**
+1. Run `git diff <rev>..HEAD`: the fix delta is the review context. Run `git diff --stat <rev>..HEAD` for the file list
+2. Read the previous verdict file and the `--settled` file. Both go to members verbatim
+3. An empty delta: say `nothing to re-check since <rev>` and stop without a verdict
+
 **`--files <paths>`:**
 1. Read each specified file
 2. Run `git diff` on those specific files
@@ -78,6 +86,7 @@ For all modes:
 
 ### Step 2 — Determine Mode
 
+- If `--recheck <previous verdict path>` is specified → Re-check Mode: [re-check-mode-later-rounds](../../references/orchestration-protocol.md#re-check-mode-later-rounds), with its Code re-check rules. It wins over `--quick` and needs no mode selection. `--recheck` without `--since` is a usage error: stop and say so
 - If `--quick` is specified → Quick Mode: [quick-mode-3-member-quorum](../../references/orchestration-protocol.md#quick-mode-3-member-quorum) (use code-review auto-selection table for member picking)
 - If no flag: apply [mode-selection--cost-controlled-degradation](../../references/orchestration-protocol.md#mode-selection--cost-controlled-degradation) — Full Mode by default; autonomous downgrade to Quick Mode ONLY when all three triggers hold (hub-only transport + proportionality + user unavailable), with the mandatory in-session announcement and verdict disclosure
 

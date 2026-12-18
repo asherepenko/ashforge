@@ -63,3 +63,29 @@ def test_template_marks_since_last_run_for_recheck():
     template = read("assets/verdict-template.md")
     assert "Since last run (re-review or re-check only" in template
     assert "Re-check of `[previous verdict path]`" in template
+
+
+# A code review once ran each /verify confirm round as a fresh quick council on
+# whole files, with no earlier findings: every round found something new and
+# the loop never converged. Code review now has the same re-check mode, scoped
+# to the fix delta.
+
+
+def test_code_review_skill_takes_the_recheck_flags():
+    skill = read("skills/council-code-review/SKILL.md")
+    assert "**--recheck <previous verdict path>**" in skill
+    assert "**--since <rev>**" in skill and "**--settled <file>**" in skill
+    assert "--recheck" in skill.split("argument-hint:", 1)[1].split("\n", 1)[0]
+    mode = skill.split("### Step 2 — Determine Mode", 1)[1].split("### Step 3", 1)[0]
+    assert "--recheck" in mode and "#re-check-mode-later-rounds" in mode
+    step1 = skill.split("### Step 1", 1)[1].split("### Step 2", 1)[0]
+    assert "git diff <rev>..HEAD" in step1
+
+
+def test_recheck_scopes_a_code_round_to_the_delta():
+    s = recheck_section()
+    assert "`--since <rev>`" in s
+    assert "git diff <rev>..HEAD" in s
+    assert "only at HIGH or above, tagged missed-in-round-1" in s
+    assert "not re-raised unless the code contradicts them" in s
+    assert "/verify" in s

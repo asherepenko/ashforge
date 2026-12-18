@@ -4,6 +4,16 @@ All notable changes to the Avengers Council plugin.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): major for breaking skill or agent contract changes, minor for new skills, agents, or review modes, patch for docs, references, hook fixes, and agent prompt tuning.
 
+## [6.3.0] - 2026-12-18
+
+### Added
+
+- `/council-code-review --recheck <previous verdict path> --since <rev> [--settled <file>]`: Re-check Mode for a later round of one code review. The roster of the previous verdict reads only the fix delta (`git diff <rev>..HEAD`) and the caller's findings file, settles each earlier finding, and counts a missed issue outside the delta only at HIGH or above. `/verify` uses it in confirm rounds. Before this, each confirm round ran a fresh quick council on whole files with no earlier findings, so every round found something new and the loop did not converge.
+
+### Changed
+
+- Re-check Mode names one later-round bar for plan and code reviews: a settled item comes back only as REOPENED with new evidence, and a finding outside the delta counts only at HIGH or above, tagged `missed-in-round-1`. This is the same bar the plan ledger (high) and the caller's second opinion (blocker) use, so every reviewer in a round judges the same scope.
+
 ## [6.2.0] - 2026-12-17
 
 ### Added
